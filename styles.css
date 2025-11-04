@@ -1,0 +1,106 @@
+:root {
+  --pink: #f8c8dc;
+  --pink-strong: #f4a9c0;
+  --text: #222;
+  --muted: #666;
+  --card: #fafafa;
+  --border: #eee;
+  --white: #fff;
+  --control-h: 44px;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  padding: 16px 24px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  background: var(--pink);
+  padding: 16px 24px;
+  border-radius: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.link {
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background .2s ease;
+}
+.link:hover { background: var(--pink-strong); }
+.link.active { background: var(--white); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+h2 { margin: 8px 0 16px; }
+.label { display:block; margin: 14px 0 6px; font-weight: 600; color: var(--muted); }
+
+.input {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 12px;
+  border: 1px solid #d6d6d6;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  height: 38px; /* أصغر شوي */
+  padding: 0 16px;
+  border: 1px solid var(--pink-strong);
+  background: var(--pink);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background .2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn:hover:not(:disabled) { background: var(--pink-strong); }
+
+.short-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 16px;
+}
+.short-label { grid-column: 1 / -1; font-weight: 700; }
+
+.btn-copy { min-width: 72px; }
